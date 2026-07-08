@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>SurfDoku — beach brain games in Roman numerals · an OpenDoku game</title>
-<meta name="description" content="SurfDoku, the first OpenDoku game: beach brain games in Roman numerals. Low Tide — sudoku where every tile is two puzzles at once, from kiddie pool to double black flag. Riptide — beat-the-clock merges.">
+<meta name="description" content="SurfDoku, the first OpenDoku game: beach brain games in Roman numerals. Low Tide — sudoku where every tile is two puzzles at once, from kiddie pool to double red flag. Riptide — beat-the-clock merges.">
 <meta property="og:title" content="SurfDoku — an OpenDoku game">
-<meta property="og:description" content="Sudoku × beach games. Four tides from kiddie pool to double black flag, plus Riptide. First of many OpenDoku puzzle games.">
+<meta property="og:description" content="Sudoku × beach games. Four tides from kiddie pool to double red flag, plus Riptide. First of many OpenDoku puzzle games.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌞</text></svg>">
 <meta name="theme-color" content="#0b1220">
 <script>
@@ -119,12 +119,13 @@ if(window.parent===window && /(^|\.)(surfdoku\.com|surfdoku\.vercel\.app)$/.test
   .c-skate{color:var(--skate);} .c-shoe{color:var(--shoe);}
   .c-sled{color:var(--sled);} .c-hockey{color:var(--hockey);} .c-curl{color:var(--curl);}
   .c-alpine{color:var(--alpine);} .c-snowman{color:var(--snowman);}
-  /* ---- difficulty flags ---- */
-  .shp{display:inline-block; width:13px; height:13px; vertical-align:middle;}
-  .shpC{border-radius:50%; background:#4ade80;}
-  .shpS{border-radius:2px; background:#38bdf8;}
-  .shpD{width:11px; height:11px; border-radius:2px; background:#0f172a; border:1.5px solid #94a3b8; transform:rotate(45deg);}
-  .dbl .shpD:first-child{margin-right:4px;}
+  /* ---- difficulty: ocean signal flags (green/yellow/red/double red) ---- */
+  .flg{display:inline-block; width:16px; height:12px; vertical-align:middle;
+    border-left:2px solid #8fa6ba; border-radius:0 2px 2px 0; box-sizing:border-box;}
+  .flgG{background:#22c55e;}
+  .flgY{background:#fbbf24;}
+  .flgR{background:#ef4444;}
+  .dbl .flg:first-child{margin-right:3px;}
   /* ---- tiles: sport icon reads bigger than the numeral ---- */
   #ftWrap{
     display:grid; gap:4px; background:var(--panel); padding:8px; border-radius:14px;
@@ -294,10 +295,10 @@ if(window.parent===window && /(^|\.)(surfdoku\.com|surfdoku\.vercel\.app)$/.test
       <button id="ftNew">New deal</button>
     </header>
     <div class="bar" style="margin:0 0 10px">
-      <button id="lvGreen" title="Kiddie pool — learn on 4 squares"><span class="shp shpC"></span></button>
-      <button id="lvBlue" title="Blue — 4×4"><span class="shp shpS"></span></button>
-      <button id="lvBlack" title="Black flag — 9×9, icons only"><span class="shp shpD"></span></button>
-      <button id="lvDblack" title="Double black flag — 9×9, numerals AND games" class="dbl"><span class="shp shpD"></span><span class="shp shpD"></span></button>
+      <button id="lvGreen" title="Green flag — kiddie pool, learn on 4 squares"><span class="flg flgG"></span></button>
+      <button id="lvBlue" title="Yellow flag — 4×4"><span class="flg flgY"></span></button>
+      <button id="lvBlack" title="Red flag — 9×9, icons only"><span class="flg flgR"></span></button>
+      <button id="lvDblack" title="Double red flag — 9×9, numerals AND games" class="dbl"><span class="flg flgR"></span><span class="flg flgR"></span></button>
       <button id="ftHintBtn" title="Coach — show me a move">💡</button>
       <span id="ftWins" style="margin-left:auto"></span>
       <span id="ftStrikes" style="font-size:1.05rem;letter-spacing:4px"></span>
@@ -312,10 +313,10 @@ if(window.parent===window && /(^|\.)(surfdoku\.com|surfdoku\.vercel\.app)$/.test
       <summary>How to play</summary>
       <ul>
         <li>Every tile is two puzzles at once — the <b>numeral</b> and the <b>sport</b> both have to fit. Pick a card below, then tap where it goes.</li>
-        <li><span class="shp shpC"></span> <b>Green:</b> the kiddie pool — I, II, III and IV in four different suits. Every card fits anywhere; just learn to pick up and place. The rules kick in on blue.</li>
-        <li><span class="shp shpS"></span> <b>Blue:</b> 4&times;4 — every row, column and 2&times;2 box needs each numeral <b>I&ndash;IV</b> and each sport once.</li>
-        <li><span class="shp shpD"></span> <b>Black flag:</b> 9&times;9, icons only — every row, column and 3&times;3 box needs <b>all nine beach games</b>. Big clean tiles, one constraint, real sudoku depth.</li>
-        <li><span class="shp shpD"></span><span class="shp shpD"></span> <b>Double black flag:</b> the true summit — 9&times;9 where <b>numerals I&ndash;IX AND nine sports</b> are both sudoku-valid at once. Two puzzles in every tile.</li>
+        <li><span class="flg flgG"></span> <b>Green flag:</b> the kiddie pool — I, II, III and IV in four different suits. Every card fits anywhere; just learn to pick up and place. The rules kick in on yellow.</li>
+        <li><span class="flg flgY"></span> <b>Yellow flag:</b> 4&times;4 — every row, column and 2&times;2 box needs each numeral <b>I&ndash;IV</b> and each sport once.</li>
+        <li><span class="flg flgR"></span> <b>Red flag:</b> 9&times;9, icons only — every row, column and 3&times;3 box needs <b>all nine beach games</b>. Big clean tiles, one constraint, real sudoku depth.</li>
+        <li><span class="flg flgR"></span><span class="flg flgR"></span> <b>Double red flag:</b> the true summit — 9&times;9 where <b>numerals I&ndash;IX AND nine sports</b> are both sudoku-valid at once. Two puzzles in every tile.</li>
         <li>The lineup is exactly the right cards to finish the board, and <b>you never have to guess — guaranteed</b>. From the first tile to the last, there is always a cell that accepts exactly one of your cards, or a card with only one home. Start where a row, column or box is fullest, and if you can&rsquo;t see it, 💡 will.</li>
         <li>A move that breaks the rules — or would make the beach impossible to finish — gets an <b>✗</b>, but the card comes back to you to try somewhere else. Mistakes add up: three ✗ in one run and you&rsquo;re out. Every deal is solvable.</li>
         <li>💡 is your coach — it glows a correct card and spot when you&rsquo;re stuck.</li>
@@ -768,9 +769,9 @@ if(window.parent===window && /(^|\.)(surfdoku\.com|surfdoku\.vercel\.app)$/.test
         const w=+(localStorage.getItem('su_tracks_wins')||0)+1;
         localStorage.setItem('su_tracks_wins',w);
         const titles={green:'Kiddie pool cleared! 🐬',blue:'High tide! 🌊',
-                      black:'Black flag conquered! 🏴',dblack:'DOUBLE BLACK FLAG! 🏆 Two sudokus, zero guesses.'};
-        const next={green:['blue','Next: 🟦 blue'],blue:['black','Next: ⬥ black flag'],
-                    black:['dblack','Next: ⬥⬥ double black flag']}[level];
+                      black:'Red flag conquered! 🚩',dblack:'DOUBLE RED FLAG! 🏆 Two sudokus, zero guesses.'};
+        const next={green:['blue','Next: 🟦 blue'],blue:['black','Next: 🚩 red flag'],
+                    black:['dblack','Next: 🚩🚩 double red flag']}[level];
         const btns=[['New deal',newDeal]];
         if(next) btns.push([next[1],()=>setLevel(next[0])]);
         overlay(titles[level],'Every card found its place. The sun is still up.',btns);
@@ -884,8 +885,8 @@ if(window.parent===window && /(^|\.)(surfdoku\.com|surfdoku\.vercel\.app)$/.test
       const card=sel!==null?lineup[sel]:null;
       const idle={green:'Kiddie pool — four cards, four cells, every card fits. Pick one up below.',
                   blue:'No guessing, ever — a forced move always exists, first tile to last. Start where a row or box is fullest; 💡 finds it.',
-                  black:'Black flag — 9×9, icons only: all nine sports in every row, column and box. 💡 finds a no-guess move.',
-                  dblack:'DOUBLE black flag — 9×9, TWO sudokus at once: numerals AND sports. No guessing needed; 💡 proves it.'};
+                  black:'Red flag — 9×9, icons only: all nine sports in every row, column and box. 💡 finds a no-guess move.',
+                  dblack:'Double red flag — 9×9, TWO sudokus at once: numerals AND sports. No guessing needed; 💡 proves it.'};
       const picked={green:'Now tap any green cell — on the kiddie pool, every spot works!',
                     blue:'Tap any open cell — a wrong spot costs an ✗ but you keep the card.',
                     black:'Tap any open cell — a wrong spot costs an ✗ but you keep the card.',
